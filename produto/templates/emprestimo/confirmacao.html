@@ -1,0 +1,9 @@
+<h2>Confirmar empréstimo</h2>
+<p>Você deseja realmente pegar o livro <strong>{{ livro.titulo }}</strong>?</p>
+
+<form method="post" action="{% url 'confirmacao' livro.id %}">
+    {% csrf_token %}
+    <button type="submit">Confirmar</button>
+</form>
+
+<a href="{% url 'lista_livro' %}">Cancelar</a>

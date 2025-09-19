@@ -1,0 +1,28 @@
+/* só afeta a div da página de usuário */
+.ola {
+    background-color: black;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    
+    justify-content: start;
+    align-items: start;
+}
+.perfil-img {
+    width: 100px;       /* largura */
+    height: 100px;      /* altura */
+    border-radius: 50%; /* deixa circular */
+    border: 2px solid white; /* borda opcional */
+    object-fit: cover;  /* ajusta a imagem sem deformar */
+    margin-bottom: 10px;
+}
+img {
+    height: 2em; /* altura igual a 2 vezes a altura da fonte do elemento pai */
+    width: auto; /* mantém a proporção */
+}
+.container_lateral img {
+    height: 2em; /* cresce proporcional ao texto */
+    width: auto; /* mantém proporção */
+    display: block;
+    margin: 0 auto; /* centraliza horizontalmente */
+}

@@ -1,0 +1,33 @@
+.cabeçalho{
+    background-color: rgb(83, 26, 152);
+    color: aliceblue;
+    padding: 20px;
+    
+   
+}
+.corpo{
+
+    padding: 20px;
+    background-color: rgb(133, 117, 149);
+}
+.cabeçalho1{
+    background-color: rgb(83, 26, 152);
+    color: aliceblue;
+   
+}
+.container-tabela {
+    display: flex;
+    flex-direction: column;
+    align-items: center;  /* centraliza título e tabela */
+    justify-content: center;
+}
+
+.container-tabela h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.container-tabela table {
+    margin: 0 auto;
+    border-collapse: collapse;
+}

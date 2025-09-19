@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ livro.titulo }}{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'produto/css/descricao.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h1>{{ livro.titulo }}</h1>
+<hr>
+
+<div class="container_pai">
+
+   
+    <div class="filho">
+        <p><strong>Autor:</strong> {{ livro.autor }}</p>
+        <p><strong>Categoria:</strong> {{ livro.categoria }}</p>
+        <p><strong>Data de publicação:</strong> {{ livro.data_public }}</p>
+
+        {% if livro.capa %}
+        <img src="{{ livro.capa.url }}" alt="{{ livro.titulo }}" class="capa-livro">
+        {% endif %}
+
+        <
+
+        <a href="{% url 'confirmacao' livro.id %}">
+            <button type="button">Pegar emprestado</button>
+        </a>
+    </div>
+
+    <!-- Coluna direita: descrição extra -->
+    <div class="filho2">
+        <div class="texto">
+          <h2>Descrição</h2>
+          <p>{{ livro.descricao }}</p>
+        
+            </p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

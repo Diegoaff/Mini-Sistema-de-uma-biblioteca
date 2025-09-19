@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Página Inicial{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'produto/css/pagina_inicial.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h1>Bem-vindo à Biblioteca 📚</h1>
+    <p>Este é o conteúdo da página inicial.</p>
+
+    <!-- Barra de pesquisa -->
+    <div class="barra">
+        <form method="get" action="{% url 'pesquisa_livro' %}">
+            <input type="text" name="titulo" placeholder="Pesquisar..." value="{{ query }}">
+            <button type="submit">Buscar</button>
+        </form>
+    </div>
+
+    <div class="destaque">
+        <h3>Destaque da semana...</h3>
+    </div>
+
+    <!-- Lista de livros -->
+    <div class="container mt-4">
+        <div class="pai">
+            {% for livro in livros %}
+                <div class="coluna">
+                    <a href="{% url 'descricao_livro' livro.id %}">
+                        <h3>{{ livro.titulo }}</h3>
+                        <p>{{ livro.autor }}</p>
+                        <p>{{ livro.data_public }}</p>
+                        {% if livro.capa %}
+                            <img src="{{ livro.capa }}" alt="{{ livro.titulo }}" width="100">
+                        {% endif %}
+                    </a>
+                </div>
+            {% empty %}
+                <p>Nenhum livro cadastrado ainda.</p>
+            {% endfor %}
+        </div>
+       
+    </div>
+{% endblock %}
+
+

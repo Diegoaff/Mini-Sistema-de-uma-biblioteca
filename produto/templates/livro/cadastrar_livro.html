@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+form = LivroForm()
+
+{% block content %}
+<h1>cadastrar livro</h1>
+<body>
+   
+    <div class="container">
+         
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+            {{form.as_p}}
+            <div class="mb-3">
+                <label for="nome" class="form-label">Nome do livro</label>
+                <input type="text" class="form-control" id="nome" name="titulo" value="{{ livro.titulo }}">
+            </div>
+
+            <div class="mb-3">
+                <label for="autor" class="form-label">Autor</label>
+                <input type="text" class="form-control" id="autor" name="autor" value="{{ livro.autor }}">
+            </div>  
+
+            <div class="mb-3">
+                <label for="data" class="form-label">Data de publicação</label>
+                <input type="date" class="form-control" id="data" name="data_public" value="{{ livro.data_public }}">
+            </div>  
+
+            <div class="mb-3">
+                <label for="categoria" class="form-label">Categoria</label>
+                <input type="text" class="form-control" id="categoria" name="categoria" value="{{ livro.categoria }}">
+            </div>  
+            <div class="mb-3">
+                <label for="descricao" class="form-label">descricao</label>
+                <input type="text" class="form-control" id="descricao" name="descricao" value="{{ livro.descricao }}">
+            </div>  
+             <div class="mb-3">
+                <label for="capa" class="form-label">capa</label>
+                <input type="file" name="capa" id="capa">
+                <input type="fi"  id="capa" name="capa" value="{{ livro.capa }}">
+            </div>  
+           
+
+            <a href="{% url 'lista_livro' %}" class="btn btn-secondary">Voltar</a>
+            <button type="submit" class="btn btn-primary">Adicionar</button>
+        </form>
+    </div>
+</body>
+</html>
+
+{% endblock %}

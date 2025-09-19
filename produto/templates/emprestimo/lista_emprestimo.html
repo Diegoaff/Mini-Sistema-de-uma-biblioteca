@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Meus Empréstimos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'produto/css/lista_emprestimo.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container-tabela">
+    <h1>Meus Empréstimos</h1>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th class="cabeçalho">Título</th>
+                <th class="cabeçalho">Autor</th>
+                <th class="cabeçalho">Categoria</th>
+                <th class="cabeçalho">Data de Publicação</th>
+                <th class="cabeçalho">Data de Empréstimo</th>
+                <th class="cabeçalho1">Disponível</th>
+                <th class="cabeçalho">Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emprestimo in emprestimos %}
+            <tr class="corpo">
+                <td class="corpo">{{ emprestimo.livro.titulo }}</td>
+                <td class="corpo">{{ emprestimo.livro.autor }}</td>
+                <td class="corpo">{{ emprestimo.livro.categoria }}</td>
+                <td class="corpo">{{ emprestimo.livro.data_public }}</td>
+                <td class="corpo">{{ emprestimo.data_emprestimo|date:"d/m/Y H:i" }}</td>
+                <td>
+                    {% if emprestimo.livro.disponivel %}
+                        Sim
+                    {% else %}
+                        Não
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not emprestimo.livro.disponivel %}
+                        <a href="{% url 'livro_devolvido' emprestimo.livro.id %}">
+                            <button type="button">Devolver</button>
+                        </a>
+                    {% else %}
+                        <span>Já devolvido</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">Você ainda não possui empréstimos.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

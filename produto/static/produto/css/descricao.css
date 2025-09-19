@@ -1,0 +1,94 @@
+/* Fonte e fundo */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e0eafc, #cfdef3);
+    margin: 0;
+    padding: 0;
+}
+
+/* Título */
+h1 {
+    background-color: #a6aaea;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    margin: 20px auto;
+    max-width: 80%;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+/* Container principal */
+.container_pai {
+    display: flex;
+    flex-wrap: wrap; 
+    max-width: 90%;
+    margin: 20px auto;
+    background-color: #88aac7;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Colunas */
+.filho, .filho2 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: rgb(79, 202, 243);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Imagem */
+.capa-livro {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 10px;
+    margin: 15px auto;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.capa-livro:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Texto */
+.texto {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Botão */
+button {
+    background: linear-gradient(135deg, #6a82fb, #fc5c7d);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container_pai {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .filho, .filho2 {
+        width: 100%;
+    }
+
+    .capa-livro {
+        max-width: 80%;
+    }
+}

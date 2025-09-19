@@ -1,0 +1,30 @@
+.form-pesquisa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* espaço entre input e botão */
+    margin: 20px 0;
+}
+
+.form-pesquisa input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    flex: 1;  /* ocupa o espaço disponível */
+    max-width: 400px;
+}
+
+.meu-botao {
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.meu-botao:hover {
+    background-color: #005fa3;
+}

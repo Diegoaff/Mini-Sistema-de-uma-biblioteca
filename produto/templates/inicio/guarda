@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Página Inicial{% endblock %}
+
+{% block content %}
+<div class="carrosel">
+  <h1 class="titulo">Destaque da semana</h1>
+
+  <div id="livrosCarousel" class="carousel slide" data-bs-ride="carousel" style="max-width:400px; margin:auto;">
+    <div class="carousel-inner">
+      {% for livro in livros %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          {% if livro.capa %}
+            <img src="{{ livro.capa.url }}" class="d-block w-100" alt="{{ livro.titulo }}" style="height:300px; object-fit:cover;">
+          {% else %}
+            <img src="/media/default.jpg" class="d-block w-100" alt="Sem capa" style="height:300px; object-fit:cover;">
+          {% endif %}
+          <div class="carousel-caption d-none d-md-block" style="background: rgba(0,0,0,0.5); border-radius:5px;">
+            <h6>{{ livro.titulo }}</h6>
+            <p>{{ livro.autor }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#livrosCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#livrosCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</div>
+{% endblock %}

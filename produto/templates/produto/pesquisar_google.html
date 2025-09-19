@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="papai">
+    <form method="post" class="form-pesquisa">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="meu-botao">Pesquisar</button>
+    </form>
+</div>
+
+{% if resultados %}
+    <h2>Resultados:</h2>
+    <ul>
+        {% for livro in resultados %}
+            <li>
+                <strong>{{ livro.titulo }}</strong> -
+                {{ livro.autores|join:", " }} -
+                {{ livro.publicado }}
+                <form method="post" action="{% url 'salvar_varios_livros' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="livros_selecionados" value="{{ forloop.counter0 }}">
+                    <button type="submit" class="meu-botao">Salvar</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <h2>Nenhum livro encontrado</h2>
+{% endif %}
+{% endblock content %}

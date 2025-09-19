@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Página do Usuário{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'produto/css/pagina_usuario.css' %}">
+{% endblock %}
+
+{% block content %}
+<img src="{% static 'static/produto/img/avatar.png' %}" alt="Foto de perfil" class="perfil-img">
+{% if user.foto_perfil %}
+    <img src="{{ user.foto_perfil.url }}" alt="Foto de perfil" class="perfil-img">
+{% else %}
+    <img src="{% static 'produto/img/avatar.png' %}" alt="Foto de perfil" class="perfil-img">
+{% endif %}
+
+<div class="ola">
+    Olá, {{ user.username }}!
+    <div >
+    <p>Email: {{ user.email }}</p>
+    <p>Data de cadastro: {{ user.date_joined|date:"d/m/Y" }}</p>
+  </div>
+</div>
+
+</div>
+{% endblock %}

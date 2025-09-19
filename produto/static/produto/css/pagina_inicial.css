@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: rgba(13, 48, 163, 0.486);
+}
+.barra{
+    background-color: rgb(42, 47, 116);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 30%;
+    margin-right: 40px;
+    border-radius: 40px;
+    box-shadow: navy;
+    gap: 3px;
+    
+   
+}
+.bem_vindo{
+    margin-right: 40%;
+}
+
+    input{
+        padding: 4px;
+    }
+
+.butao{
+    background-color: rgb(178, 176, 192);
+    cursor: pointer;
+    border-radius: 09px;
+    padding: 8px;
+    gap: 2px;
+    color: rgb(10, 58, 100);
+    margin-bottom: 9px;
+    
+  
+    
+}
+.destaque{
+    
+   margin-top: 20px;
+    
+}
+.pai {
+  display: flex;      
+  gap: 20px;             
+  justify-content: center; 
+  flex-wrap: wrap;        
+}
+
+.coluna {
+    cursor: pointer;
+  background: rgb(137, 190, 204);
+  padding: 20px;
+  width: 200px;  
+  text-align: center;
+  border-radius: 8px;
+}
+a {
+    color: inherit;       
+    text-decoration: none;
+}
+footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 3px solid #6a82fb;
+
+    width: 100%; 
+    position: relative; 
+    left: 0;
+    bottom: 0;
+}
+
+footer a {
+    color: #6a82fb;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+
